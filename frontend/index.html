@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POWERFLOW — Understand Energy. Predict Tomorrow.</title>
+  <meta name="description" content="POWERFLOW: Cinematic household electricity analytics and next-hour demand forecasting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Minimal Floating Navigation -->
+  <header class="pf-nav" id="pf-nav">
+    <nav class="pf-nav-inner" aria-label="Primary Navigation">
+      <a href="#hero" class="pf-brand">
+        <span class="pf-brand-mark" aria-hidden="true"></span>
+        <span class="pf-brand-text">
+          <span class="pf-brand-name">POWERFLOW</span>
+          <span class="pf-brand-tagline">Understand Energy. Predict Tomorrow.</span>
+        </span>
+      </a>
+
+      <ul class="pf-nav-links" id="pf-nav-links">
+        <li><a href="#hero" class="is-active">Overview</a></li>
+        <li><a href="#scroll-experience">Smart Home</a></li>
+        <li><a href="#energy-story">Energy Story</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#forecasting">AI Forecast</a></li>
+        <li><a href="#models">ML Models</a></li>
+      </ul>
+
+      <div class="pf-nav-actions">
+        <span class="pf-status-pill" id="api-status-pill" aria-live="polite">
+          <span class="pf-status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">API: Checking</span>
+        </span>
+        <button
+          class="pf-menu-toggle"
+          id="pf-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="pf-nav-links"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Cinematic Full-Screen Hero -->
+    <section class="pf-hero" id="hero">
+      <div class="pf-hero-copy">
+        <span class="pf-eyebrow pf-reveal pf-delay-1">POWERFLOW &bull; SMART HOME ENERGY INTELLIGENCE</span>
+        <h1 class="pf-hero-title pf-reveal pf-delay-2">
+          Power Your Home.<br />
+          <span class="pf-gradient-text">Smarter.</span>
+        </h1>
+        <p class="pf-hero-subtitle pf-reveal pf-delay-3">
+          Discover how your electricity is consumed and what comes next.
+        </p>
+        <div class="pf-hero-cta pf-reveal pf-delay-4">
+          <a href="#scroll-experience" class="pf-btn pf-btn-primary">
+            <span>Explore Smart Home Flow</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+          <a href="#analytics" class="pf-btn pf-btn-ghost">Live Telemetry</a>
+        </div>
+      </div>
+
+      <div class="pf-hero-stage pf-reveal pf-delay-4">
+        <div class="pf-hero-aura" aria-hidden="true"></div>
+        <div class="pf-hero-image-wrap">
+          <img
+            src="assets/powerflow-hero-home.jpg"
+            alt="Futuristic minimalist 3D smart home illuminated by glowing blue and cyan electricity conduits"
+            class="pf-hero-image"
+            loading="eager"
+            decoding="async"
+          />
+          <svg class="pf-hero-energy-overlay" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="pfCyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
+                <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path class="pf-energy-arc" d="M 80 560 L 380 560 L 420 510 L 420 270 L 760 225 L 885 268" />
+            <path class="pf-energy-arc pf-energy-arc--delay" d="M 1110 565 L 790 565 L 765 515 L 765 340 L 535 340" />
+          </svg>
+        </div>
+      </div>
+
+      <a href="#scroll-experience" class="pf-scroll-cue pf-reveal pf-delay-5" aria-label="Scroll to interactive smart home sequence">
+        <span>Scroll to Explore</span>
+        <span class="pf-scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 2. Pinned Scroll-Driven Smart-Home Experience -->
+    <section class="pf-scroll-stage" id="scroll-experience" aria-label="Pinned smart-home scroll experience">
+      <div class="pf-sticky-viewport">
+        <div class="pf-parallax-layer pf-parallax-grid" id="parallax-grid" aria-hidden="true"></div>
+        <div class="pf-parallax-layer pf-parallax-aura" id="parallax-aura" aria-hidden="true"></div>
+
+        <div class="pf-parallax-layer" id="parallax-home-wrap" aria-hidden="true">
+          <img
+            src="assets/powerflow-hero-home.jpg"
+            alt=""
+            class="pf-pinned-home"
+            id="pinned-home-img"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <canvas class="pf-energy-canvas" id="scroll-energy-canvas" aria-hidden="true"></canvas>
+
+        <div class="pf-sequence-hud">
+          <div class="pf-sequence-top">
+            <div class="pf-chapter-badge" id="sequence-chapter">01 / 04 &middot; Grid Ingress</div>
+            <div class="pf-progress-pill" id="sequence-progress-pill">
+              <span>SCROLL <strong id="sequence-progress-pct">0%</strong></span>
+            </div>
+          </div>
+
+          <div class="pf-sequence-bottom">
+            <article class="pf-stage-caption" id="sequence-caption">
+              <p class="pf-stage-kicker" id="sequence-kicker">CHAPTER 01 &mdash; GRID INGRESS</p>
+              <h2 class="pf-stage-heading" id="sequence-heading">Electricity Enters the Home</h2>
+              <p class="pf-stage-body" id="sequence-body">
+                High-resolution minute-level meter telemetry tracks active power, reactive load, and line voltage as energy crosses into the residence.
+              </p>
+            </article>
+
+            <div class="pf-progress-rail-wrap">
+              <div class="pf-progress-steps" id="sequence-steps" aria-hidden="true">
+                <span class="pf-step-dot is-active"></span>
+                <span class="pf-step-dot"></span>
+                <span class="pf-step-dot"></span>
+                <span class="pf-step-dot"></span>
+              </div>
+              <span class="pf-preload-bar" id="sequence-mode-label">PARALLAX SMART-HOME STAGE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Energy Story Section (Reusing Existing Notebook Research Assets) -->
+    <section class="pf-section" id="energy-story">
+      <div class="pf-section-header">
+        <div class="pf-section-intro">
+          <span class="pf-section-tag">01 &middot; Energy Story</span>
+          <h2 class="pf-section-title">How Electricity Moves Through Everyday Living.</h2>
+          <p class="pf-section-lead">
+            From raw minute-level readings across 47 months of UCI telemetry to hourly household patterns, explore how appliances and daily routines shape demand.
+          </p>
+        </div>
+      </div>
+
+      <div class="pf-story-grid">
+        <article class="pf-story-card pf-scroll-reveal">
+          <span class="pf-story-step">STEP 01 &middot; MULTI-SCALE DEMAND</span>
+          <h3>Daily, Weekly &amp; Seasonal Cycles</h3>
+          <p>
+            Winter heating and evening peaks drive sharp seasonal swings, visible across daily means, weekly smoothed baselines, and monthly energy totals.
+          </p>
+          <figure class="pf-asset-figure">
+            <img
+              src="assets/01_daily_weekly_monthly_trends.png"
+              alt="Daily, weekly, and monthly household power consumption trends from the UCI dataset"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Notebook EDA Plate 01 &mdash; Daily, weekly &amp; monthly UCI demand</figcaption>
+          </figure>
+        </article>
+
+        <article class="pf-story-card pf-scroll-reveal">
+          <span class="pf-story-step">STEP 02 &middot; CIRCUIT DISTRIBUTION</span>
+          <h3>Kitchen, Laundry, HVAC &amp; Un-metered Load</h3>
+          <p>
+            Sub-metering isolates dedicated appliance circuits—revealing how electric water heating &amp; HVAC dominate metered load alongside kitchen and laundry cycles.
+          </p>
+          <figure class="pf-asset-figure">
+            <img
+              src="assets/04_sub_metering_breakdown.png"
+              alt="Sub-metering total energy breakdown across Kitchen, Laundry, HVAC and Water Heater, and Other"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Notebook EDA Plate 04 &mdash; Circuit-level energy breakdown (kWh)</figcaption>
+          </figure>
+        </article>
+
+        <article class="pf-story-card pf-scroll-reveal">
+          <span class="pf-story-step">STEP 03 &middot; DIURNAL RHYTHM</span>
+          <h3>Morning Ramps &amp; Evening Peaks</h3>
+          <p>
+            Weekday demand surges earlier in the morning and dips during work hours, whereas weekend consumption sustains higher daytime load into evening peak hours.
+          </p>
+          <figure class="pf-asset-figure">
+            <img
+              src="assets/02_diurnal_weekday_vs_weekend.png"
+              alt="24-hour diurnal load profile comparing weekday and weekend average active power"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Notebook EDA Plate 02 &mdash; 24-hour weekday vs weekend profile</figcaption>
+          </figure>
+        </article>
+
+        <article class="pf-story-card pf-scroll-reveal">
+          <span class="pf-story-step">STEP 04 &middot; ELECTRICAL TELEMETRY</span>
+          <h3>Signal Correlations Across Measurements</h3>
+          <p>
+            Global active power correlates tightly with current intensity and HVAC sub-metering, informing feature selection for next-hour forecasting models.
+          </p>
+          <figure class="pf-asset-figure">
+            <img
+              src="assets/05_correlation_heatmap.png"
+              alt="Correlation heatmap across Global_active_power, Voltage, Global_intensity, and Sub_metering channels"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Notebook EDA Plate 05 &mdash; Hourly electrical measurement correlations</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Live Consumption Analytics (Powered by /api/dashboard & /api/analytics) -->
+    <section class="pf-section" id="analytics">
+      <div class="pf-section-header">
+        <div class="pf-section-intro">
+          <span class="pf-section-tag">02 &middot; Live Consumption Analytics</span>
+          <h2 class="pf-section-title">Real Telemetry from the Flask REST API.</h2>
+          <p class="pf-section-lead" id="dataset-subtitle">
+            Connecting to /api/dashboard and /api/analytics for live hourly, daily, weekly, and monthly dataset statistics...
+          </p>
+        </div>
+        <button class="pf-btn pf-btn-ghost" id="refresh-all-btn" type="button">Refresh Live API</button>
+      </div>
+
+      <div id="error-banner" class="pf-alert hidden" role="alert"></div>
+
+      <!-- KPI Summary Cards -->
+      <div class="pf-kpi-grid" aria-label="Consumption KPIs">
+        <article class="pf-kpi-card">
+          <span class="pf-kpi-label">Total Consumption</span>
+          <strong class="pf-kpi-value" id="kpi-total-energy">-- kWh</strong>
+          <span class="pf-kpi-meta" id="kpi-row-counts">-- hourly intervals</span>
+        </article>
+        <article class="pf-kpi-card">
+          <span class="pf-kpi-label">Average Consumption</span>
+          <strong class="pf-kpi-value" id="kpi-avg-power">-- kW</strong>
+          <span class="pf-kpi-meta" id="kpi-avg-voltage">Avg Voltage: -- V</span>
+        </article>
+        <article class="pf-kpi-card">
+          <span class="pf-kpi-label">Maximum Consumption</span>
+          <strong class="pf-kpi-value" id="kpi-peak-power">-- kW</strong>
+          <span class="pf-kpi-meta" id="kpi-peak-time">Peak Hour: --</span>
+        </article>
+        <article class="pf-kpi-card pf-kpi-highlight">
+          <span class="pf-kpi-label">Next-Hour Prediction</span>
+          <strong class="pf-kpi-value" id="kpi-next-hour">-- kW</strong>
+          <span class="pf-kpi-meta" id="kpi-best-model">Model: --</span>
+        </article>
+      </div>
+
+      <!-- Interactive Consumption Trend Chart -->
+      <article class="pf-panel">
+        <div class="pf-panel-header">
+          <div>
+            <h3>Interactive Consumption Trend</h3>
+            <p class="pf-panel-desc">Switch between hourly (latest 7 days), daily, weekly, and monthly UCI aggregations</p>
+          </div>
+          <div class="pf-control-group" role="group" aria-label="Trend granularity">
+            <button class="pf-chip" data-granularity="hourly" type="button">Hourly (7d)</button>
+            <button class="pf-chip active" data-granularity="daily" type="button">Daily</button>
+            <button class="pf-chip" data-granularity="weekly" type="button">Weekly</button>
+            <button class="pf-chip" data-granularity="monthly" type="button">Monthly</button>
+          </div>
+        </div>
+        <div class="pf-chart-box pf-chart-tall">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </article>
+
+      <!-- Deep-Dive Analytics Grid -->
+      <div class="pf-grid-two" id="deep-analytics">
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>Monthly Consumption &amp; Peak Demand</h3>
+              <p class="pf-panel-desc">Total energy (kWh) paired with peak hourly power (kW)</p>
+            </div>
+          </div>
+          <div class="pf-chart-box">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </article>
+
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>Diurnal Consumption Profile</h3>
+              <p class="pf-panel-desc">Interactive 24-hour weekday vs weekend demand curve</p>
+            </div>
+          </div>
+          <div class="pf-chart-box">
+            <canvas id="diurnalChart"></canvas>
+          </div>
+        </article>
+
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>Day-of-Week Analysis</h3>
+              <p class="pf-panel-desc">Average hourly demand across Monday through Sunday</p>
+            </div>
+          </div>
+          <div class="pf-chart-box">
+            <canvas id="dowChart"></canvas>
+          </div>
+          <details class="pf-plate-details">
+            <summary>View Notebook Boxplot Distribution (Plate 03)</summary>
+            <figure class="pf-asset-figure">
+              <img
+                src="assets/03_day_of_week_boxplot.png"
+                alt="Hourly power distribution boxplot by day of week"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Notebook EDA Plate 03 &mdash; Spread &amp; median demand by weekday</figcaption>
+            </figure>
+          </details>
+        </article>
+
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>Sub-Metering Breakdown</h3>
+              <p class="pf-panel-desc">Total energy share across Kitchen, Laundry, HVAC/Water Heater, and Other</p>
+            </div>
+          </div>
+          <div class="pf-chart-box">
+            <canvas id="subMeteringChart"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. AI Forecasting (/api/forecast) -->
+    <section class="pf-section" id="forecasting">
+      <div class="pf-section-header">
+        <div class="pf-section-intro">
+          <span class="pf-section-tag">03 &middot; AI Forecasting</span>
+          <h2 class="pf-section-title">Predict Tomorrow, One Hour Ahead.</h2>
+          <p class="pf-section-lead">
+            Query <code>/api/forecast</code> to project next-hour and multi-hour electricity demand, or inspect chronological out-of-sample accuracy.
+          </p>
+        </div>
+      </div>
+
+      <div class="pf-grid-two">
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>Next-Hour &amp; 24-Hour Demand Forecast</h3>
+              <p class="pf-panel-desc">Select a trained model and forecast horizon</p>
+            </div>
+          </div>
+          <form id="forecast-form" class="pf-forecast-form">
+            <label>
+              <span>Model</span>
+              <select id="forecast-model">
+                <option value="random_forest">Random Forest</option>
+                <option value="linear_regression">Linear Regression</option>
+                <option value="naive_persistence">Naive Persistence</option>
+              </select>
+            </label>
+            <label>
+              <span>Horizon</span>
+              <select id="forecast-horizon">
+                <option value="1">Next 1 Hour</option>
+                <option value="6">Next 6 Hours</option>
+                <option value="24" selected>Next 24 Hours</option>
+                <option value="48">Next 48 Hours</option>
+              </select>
+            </label>
+            <button class="pf-btn pf-btn-primary" id="run-forecast-btn" type="submit">Run Forecast</button>
+          </form>
+          <div class="pf-forecast-callout" id="forecast-callout">
+            Next-hour prediction: <strong>Loading...</strong>
+          </div>
+          <div class="pf-chart-box">
+            <canvas id="futureForecastChart"></canvas>
+          </div>
+        </article>
+
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>Actual vs Predicted Electricity Consumption</h3>
+              <p class="pf-panel-desc">Chronological test-split comparison across all three models</p>
+            </div>
+            <div class="pf-control-group" role="group" aria-label="Test window">
+              <button class="pf-chip" data-test-limit="72" type="button">72h</button>
+              <button class="pf-chip active" data-test-limit="168" type="button">7d</button>
+              <button class="pf-chip" data-test-limit="336" type="button">14d</button>
+              <button class="pf-chip" data-test-limit="720" type="button">30d</button>
+            </div>
+          </div>
+          <div class="pf-chart-box">
+            <canvas id="actualVsPredictedChart"></canvas>
+          </div>
+          <details class="pf-plate-details">
+            <summary>View Notebook Validation Plot (Plate 06)</summary>
+            <figure class="pf-asset-figure">
+              <img
+                src="assets/06_actual_vs_predicted.png"
+                alt="Matplotlib actual vs predicted next-hour electricity consumption over the last 7 test days"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Notebook Validation Plate 06 &mdash; Test-set actual vs predicted</figcaption>
+            </figure>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Machine Learning Benchmark (/api/model-metrics) -->
+    <section class="pf-section" id="models">
+      <div class="pf-section-header">
+        <div class="pf-section-intro">
+          <span class="pf-section-tag">04 &middot; Machine Learning Evaluation</span>
+          <h2 class="pf-section-title">Benchmarking Forecasting Accuracy.</h2>
+          <p class="pf-section-lead">
+            Strict chronological evaluation comparing Naive Persistence, Linear Regression, and Random Forest using MAE and RMSE from <code>/api/model-metrics</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="pf-grid-two">
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>MAE &amp; RMSE Comparison</h3>
+              <p class="pf-panel-desc">Lower error (kW) indicates higher forecasting precision</p>
+            </div>
+          </div>
+          <div class="pf-chart-box">
+            <canvas id="metricsChart"></canvas>
+          </div>
+          <details class="pf-plate-details">
+            <summary>View Notebook Metrics Benchmark (Plate 07)</summary>
+            <figure class="pf-asset-figure">
+              <img
+                src="assets/07_model_metrics_comparison.png"
+                alt="Seaborn MAE and RMSE error comparison across Naive Persistence, Linear Regression, and Random Forest"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Notebook Benchmark Plate 07 &mdash; MAE &amp; RMSE comparison</figcaption>
+            </figure>
+          </details>
+        </article>
+
+        <article class="pf-panel">
+          <div class="pf-panel-header">
+            <div>
+              <h3>Out-of-Sample Evaluation Summary</h3>
+              <p class="pf-panel-desc">Real test split results computed by Scikit-learn</p>
+            </div>
+          </div>
+          <div class="pf-table-wrap">
+            <table class="pf-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>MAE (kW)</th>
+                  <th>RMSE (kW)</th>
+                  <th>Train / Test Rows</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-table-body">
+                <tr><td colspan="5">Loading model metrics...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf-footer">
+    <p><strong>POWERFLOW</strong> &mdash; Understand Energy. Predict Tomorrow. &bull; Flask REST API &bull; Chart.js &bull; UCI Dataset</p>
+  </footer>
+
+  <script src="js/scroll-sequence.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/forecasting.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
